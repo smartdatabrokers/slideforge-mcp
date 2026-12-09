@@ -20,7 +20,9 @@ from pathlib import Path
 
 import httpx
 
-PROD = "https://api.slideforge.dev/mcp/"
+# /mcp/canonical, not /mcp/: since API v5.327.0 a keyless read of /mcp/ gets the ChatGPT view
+# (fewer tools, no prices). The wrapper advertises the canonical surface.
+PROD = "https://api.slideforge.dev/mcp/canonical"
 SNAPSHOT = Path(__file__).resolve().parents[1] / "src" / "slideforge_mcp" / "contract" / "tools_list.prod.json"
 
 

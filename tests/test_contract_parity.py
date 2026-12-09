@@ -60,7 +60,7 @@ def test_local_tools_match_contract():
 def test_contract_matches_prod():
     base = os.environ.get("SLIDEFORGE_API_BASE", "https://api.slideforge.dev").rstrip("/")
     r = httpx.post(
-        f"{base}/mcp/",
+        f"{base}/mcp/canonical",
         headers={"Accept": "application/json, text/event-stream"},
         json={"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}},
         timeout=30,
