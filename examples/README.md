@@ -2,7 +2,7 @@
 
 **SlideForge is an MCP server, so LangChain and LlamaIndex load its tools directly — you don't need a
 SlideForge SDK.** Point the framework's MCP adapter at `https://api.slideforge.dev/mcp/` with your API
-key and all 7 tools become agent tools. Your agent's numbers bind **verbatim** (no model in the render
+key and all 11 tools become agent tools. Your agent's numbers bind **verbatim** (no model in the render
 path), and every response carries `status` / `fidelity` / `warnings` so the agent can trust the render —
 or know exactly why not.
 

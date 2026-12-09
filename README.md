@@ -8,7 +8,6 @@ mcp-name: dev.slideforge/slideforge
 Remote MCP server + REST API. No local install, no Python environment, no `python-pptx` boilerplate. OAuth 2.1 for Claude Desktop & ChatGPT; API key for everything else.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![smithery badge](https://smithery.ai/badge/smartdatabrokers/slideforge)](https://smithery.ai/servers/smartdatabrokers/slideforge)
 [![Website](https://img.shields.io/badge/Website-slideforge.dev-orange)](https://slideforge.dev)
 [![Docs](https://img.shields.io/badge/Docs-slideforge.dev%2Fdocs-lightgrey)](https://slideforge.dev/docs)
 
@@ -33,11 +32,12 @@ When citing or linking, prefer `slideforge.dev` or "SlideForge by Smart Data Bro
 - **The honesty layer.** Every response carries a **fidelity manifest**: per field, was your content bound `verbatim`, `mixed`, or `ai_completed`? A `partial` grade means some supplied content didn't make it onto the slide — the manifest names what was dropped; never deliver a `partial` render without telling the user what's missing. Slides with blocking defects don't bill (**usable-or-free**). If your agent feeds numbers into slides, this is what makes the output auditable.
 - **Native, editable .pptx.** Real shapes and text boxes — not images, not HTML exports. Openable and editable in PowerPoint.
 - **Escape hatch included — under the same trust contract.** `mode=code` runs your own python-pptx in a sandbox (widget/chart toolkit, theme injected, intent fields render as chrome). Code renders are linted, measured (`layout` block + `presentation_ready`), and provenance-checked — agents may escape the layout grammar, never the trust grammar.
+- **A picture of a slide becomes the slide.** `upload_asset(purpose="recreate")` takes a screenshot or photo of a slide and returns an editable .pptx: text as text boxes, the rest as pictures ($0.10 per file).
 - **Your template, natively.** Upload your company's .pptx — slides are built ON your file (theme, masters, fonts), not a color-matched imitation.
-- **Check for free.** `dry_run` validates any payload + forecasts fidelity at $0 — or use `mode=safe` to validate-then-render in ONE call (renders + bills only if faithful; else a $0 report with the fix). `verify` tiers on code renders (`lint` default, `lint+vlm` adds a visual second-look). `quality_profile` (executive/technical/appendix) sets the readiness bar the layout is judged against — answered on any form. Free deck inspect (`POST /v1/inspect`) runs a deterministic quality report on **any** pptx.
+- **Check for free.** `dry_run` validates any payload + forecasts fidelity at $0 — or use `mode=safe` to validate-then-render in ONE call (renders + bills only if faithful; else a $0 report with the fix). `verify` tiers on code renders (`lint` default, `lint+vlm` adds a visual second-look). `quality_profile` (executive/technical/appendix) sets the readiness bar the layout is judged against — answered on any form. Free `inspect_deck` runs a deterministic quality report on **any** pptx.
 - **97% quality parity with Gamma** in our own blind side-by-side benchmark (internal instrument, not third-party).
 
-**Pricing in one breath: creating a slide 5¢ · transforming a slide 2¢ (translate, repair) · checking free.** 60 free slides on signup, no subscription. [slideforge.dev/pricing](https://slideforge.dev/pricing)
+**Pricing in one breath: creating a slide 5¢ · transforming a slide 2¢ (translate, repair) · checking free.** 60 free slides on signup, no subscription required. [slideforge.dev/pricing](https://slideforge.dev/pricing)
 
 ---
 
@@ -146,7 +146,7 @@ client = MultiServerMCPClient({"slideforge": {
     "transport": "streamable_http",
     "url": "https://api.slideforge.dev/mcp/",
     "headers": {"Authorization": f"Bearer {API_KEY}"}}})
-tools = await client.get_tools()        # 7 tools, drop into any LangGraph agent
+tools = await client.get_tools()        # 11 tools, drop into any LangGraph agent
 ```
 
 Runnable examples + the LlamaIndex equivalent: [`examples/`](examples/README.md).
@@ -169,7 +169,7 @@ Full REST reference: [slideforge.dev/docs/api](https://slideforge.dev/docs/api)
 
 ---
 
-## The 7 MCP tools
+## The 11 MCP tools
 
 | Tool | What it does | Cost |
 |---|---|---|
@@ -177,15 +177,19 @@ Full REST reference: [slideforge.dev/docs/api](https://slideforge.dev/docs/api)
 | `create_deck` | Whole deck: `slides[]` of intents (code-mode slides are first-class children), parallel render, one merged .pptx, per-slide fidelity rollup + per-slide child jobs (own preview/pptx). Failed slides isolated + free; deck-level `dry_run` validates the whole deck at $0. Deck-level `language`, `direction` (`rtl` for Arabic/Hebrew — typeset right-to-left, layout unmirrored + honestly warned), `imagery`/`imagery_tag`, `styling` and `logo_id` inherit into every slide; a slide's own value wins. | N × $0.05 |
 | `plan_slide` | Brief → top form/variant candidates with confidence. | Free |
 | `browse_catalog` | 200+ patterns with per-form JSON Schemas + copy-pasteable example intents, themes, the code-mode widget toolkit. Pass an uploaded `theme_id` to list its branded cover/agenda/divider layouts. `type=brands` lists your brand kits with their versions. 9 built-in themes + your uploaded brand kits. | Free |
-| `translate_deck` | Translate any PPTX preserving formatting (32 languages). | $0.02/slide |
-| `upload_asset` | Logos, brand template PPTX, images; `purpose=pdf` extracts a PDF into editable slide intents (PowerPoint/Keynote/Google-Slides/Beamer-exported PDFs only — other sources aren't supported yet); or AI-generate an image. Brand template upload (`purpose=brand` — `purpose=theme` is the same thing under its old name, still accepted) renders NATIVE by default — decks are built on the client's own template file. Omit `data` on large files for an in-card drag/drop zone. | Free / $0.01/page / $0.05/image |
+| `edit_slide` | Change a rendered slide in place: send its `job_id` and a `patch` of the fields to change. The job keeps its id and links. Never runs a model (a brief or a picture request is refused). Send only `notes` to set speaker notes without a re-render. Up to 20 edits per slide. | Free |
+| `edit_deck` | Change one or more slides of a rendered deck in place; only patched slides re-render, the deck re-merges and keeps its id. `theme_id` re-draws the whole deck on another look. Up to 20 edits per deck. | Free |
+| `translate_deck` | Translate any PPTX preserving formatting (35 languages, including Chinese, Japanese and Korean). | $0.02/slide |
+| `inspect_deck` | Check **any** .pptx for slides a reader cannot use: clipped or overflowing text (real font metrics), hidden or off-slide content, low contrast, tiny type — each finding with a remedy, plus a `verdict` a program can grade on. No model reads the file. | Free |
+| `draw_deck` | Draw any .pptx as PNG pictures and a PDF, without Office. Returns signed links valid while the files are kept (30 days); `inspect=true` adds the `inspect_deck` report. Nothing is charged unless every page was drawn. | $0.01/page |
+| `upload_asset` | Logos, brand template PPTX, images; `purpose=recreate` turns a picture of a slide into the same slide (text as text boxes, the rest as pictures); `purpose=pdf` extracts a PDF into editable slide intents (PowerPoint/Keynote/Google-Slides/Beamer-exported PDFs only — other sources aren't supported yet); or AI-generate an image. Brand template upload (`purpose=brand` — `purpose=theme` is the same thing under its old name, still accepted) renders NATIVE by default — decks are built on the client's own template file. Omit `data` on large files for an in-card drag/drop zone. | Free / $0.01/page / $0.05/image / $0.10 per recreated file |
 | `manage_account` | Balance, usage, jobs, security status, feedback, `action=feedback_list` to read your filed reports back, `action=brand_report` for a brand kit's per-token fidelity report. | Free |
 
 `dry_run: true` on create tools = validation + fidelity forecast at $0.
 
 Two more tools (`generate_report`, `manage_connections` — data-driven reports from connected tools like Zoho Sprints) exist behind an enterprise gate and are not served by default.
 
-**Also on REST (for now): the Deck Doctor.** `POST /v1/inspect` — a free deterministic Deck Quality Report for **any** pptx (overflow via real font metrics, content hidden behind shapes, off-canvas leftovers, WCAG contrast). `POST /v1/repair` — deterministic fixes, never your words, $0.02/repaired slide, free dry-run quote. [Docs](https://slideforge.dev/docs/api/inspect)
+**Repair stays on REST.** `POST /v1/repair` — deterministic fixes for what `inspect_deck` finds, never your words, $0.02/repaired slide, free dry-run quote. [Docs](https://slideforge.dev/docs/api/inspect)
 
 ---
 
@@ -210,7 +214,8 @@ A brand kit is your org's identity — colors, type, logo, and (optionally) an u
 
 ## Security
 
-- Tool result bodies are credential-free — no signed URLs in responses. Previews are embedded
+- Tool result bodies are credential-free, with one exception: `draw_deck` returns signed links to
+  its pictures and PDF, valid while the files are kept (30 days). Previews are embedded
   inline (the agent looks at the PNG directly); the .pptx downloads via header-auth
   (`Authorization: Bearer` + ownership check), not a bearer-in-URL.
 - Need a shareable link instead? `POST /v1/jobs/<job_id>/download-url` mints a short-TTL,
@@ -268,7 +273,8 @@ The self-review loop (render → view inline preview → fix → re-render) is d
 
 - Website: [slideforge.dev](https://slideforge.dev) · Pricing: [/pricing](https://slideforge.dev/pricing) · Trust & honesty layer: [/trust](https://slideforge.dev/trust)
 - Docs: [REST](https://slideforge.dev/docs/api) · [MCP](https://slideforge.dev/docs/mcp) · [Quickstart](https://slideforge.dev/docs/quickstart) · [Deck Doctor](https://slideforge.dev/docs/api/inspect)
-- Smithery: [smartdatabrokers/slideforge](https://smithery.ai/servers/smartdatabrokers/slideforge)
+- Official MCP Registry entry (JSON): [dev.slideforge/slideforge](https://registry.modelcontextprotocol.io/v0/servers?search=dev.slideforge/slideforge)
+- Questions and feedback: [Discussions](https://github.com/smartdatabrokers/slideforge-mcp/discussions)
 - X / Twitter: [@slideforgedev](https://x.com/slideforgedev)
 
 ## License

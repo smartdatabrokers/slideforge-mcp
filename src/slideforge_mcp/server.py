@@ -1,6 +1,6 @@
 """SlideForge local stdio MCP server — a thin REST client over api.slideforge.dev.
 
-This server holds ZERO engine IP. It bakes the 7 SlideForge tool schemas in locally
+This server holds ZERO engine IP. It bakes the SlideForge tool schemas in locally
 (from ``contract/tools_list.prod.json``, captured verbatim from the production served
 surface) and forwards each call to the REST tool-dispatch endpoint
 (``POST /v1/tools/{name}``) authenticated with a SlideForge API key.

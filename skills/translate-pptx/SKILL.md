@@ -1,6 +1,6 @@
 ---
 name: translate-pptx
-description: "Translate a PowerPoint (.pptx) deck into another language while preserving all formatting, layouts, charts, tables, and embedded media. Use when the user asks to translate a deck, localize a presentation, convert a PPTX to German/French/Spanish/etc., or similar. Supports 32 languages across Latin, Cyrillic, and Greek scripts (no CJK/RTL yet). Requires the slideforge MCP server."
+description: "Translate a PowerPoint (.pptx) deck into another language while preserving all formatting, layouts, charts, tables, and embedded media. Use when the user asks to translate a deck, localize a presentation, convert a PPTX to German/French/Spanish/etc., or similar. Supports 35 languages across Latin, Cyrillic, Greek, Chinese, Japanese and Korean scripts (no right-to-left scripts yet). Requires the slideforge MCP server."
 ---
 
 # Translate PPTX
@@ -57,19 +57,20 @@ Returns a `job_id`; poll or set `include_preview` to get the result inline.
 
 ## Supported languages
 
-32 languages, grouped by script family. `source_language` is auto-detected by default; override
-if needed. No CJK or RTL scripts yet.
+35 languages, grouped by script family. `source_language` is auto-detected by default; override
+if needed. No right-to-left scripts yet.
 
 | Script | Codes |
 |---|---|
 | Latin | en, de, fr, es, it, pt, nl, sv, da, no, fi, is, pl, cs, sk, hu, ro, hr, sl, et, lt, lv, tr, ca, gl, id, vi |
 | Cyrillic | ru, uk, bg, sr |
 | Greek | el |
+| Chinese, Japanese, Korean | zh, ja, ko |
 
 Full names: English, German, French, Spanish, Italian, Portuguese, Dutch, Swedish, Danish,
 Norwegian, Finnish, Icelandic, Polish, Czech, Slovak, Hungarian, Romanian, Croatian, Slovenian,
 Estonian, Lithuanian, Latvian, Russian, Ukrainian, Bulgarian, Serbian, Turkish, Catalan,
-Galician, Indonesian, Vietnamese, Greek.
+Galician, Indonesian, Vietnamese, Greek, Chinese, Japanese, Korean.
 
 ## Useful options
 

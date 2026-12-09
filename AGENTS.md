@@ -64,13 +64,18 @@ Bearer key. Reference: https://slideforge.dev/docs/api — machine-readable rate
   to render the subset that fits (`fidelity: verbatim_truncated`) instead.
 - **Layouts the catalog can't express:** `mode=code` (sandboxed python-pptx + a widget/chart
   helper toolkit — list it via `browse_catalog type=widgets`). Still $0.05, still deterministic.
-- **Check any existing deck for free:** `POST /v1/inspect` (REST) returns a Deck Quality Report
-  for any pptx — overflow (real font metrics), content hidden behind shapes, off-canvas
-  leftovers, WCAG contrast, hidden slides. `POST /v1/repair` applies deterministic fixes
-  (never alters words; $0.02 per repaired slide; `dry_run` = free exact quote).
-- **Transform:** `translate_deck` ($0.02/slide, 32 languages, formatting preserved);
-  `upload_asset purpose=pdf` extracts a PDF into editable intents ($0.01/page —
-  PowerPoint/Keynote/Google-Slides/Beamer-exported PDFs only today; other sources 422).
+- **Check any existing deck for free:** `inspect_deck` returns a Deck Quality Report for any
+  pptx — overflow (real font metrics), content hidden behind shapes, off-canvas leftovers,
+  WCAG contrast, tiny type — with a `verdict` a program can grade on. `POST /v1/repair` (REST)
+  applies deterministic fixes (never alters words; $0.02 per repaired slide; `dry_run` = free
+  exact quote). `draw_deck` draws any pptx as PNGs and a PDF without Office ($0.01/page).
+- **Change what you rendered, free:** `edit_slide` / `edit_deck` patch a rendered slide or deck
+  in place (same job id and links, no model); `edit_deck` with `theme_id` re-draws a whole deck.
+- **Transform:** `translate_deck` ($0.02/slide, 35 languages, formatting preserved);
+  `upload_asset purpose=recreate` turns a picture of a slide into the same slide — text as text
+  boxes, the rest as pictures ($0.10 per file); `upload_asset purpose=pdf` extracts a PDF into
+  editable intents ($0.01/page — PowerPoint/Keynote/Google-Slides/Beamer-exported PDFs only
+  today; other sources 422).
 - Costs are bounded and machine-readable (`GET /v1/pricing`); trial accounts start with
   60 free slides. Never invent prices in user-facing summaries — read the rate card.
 

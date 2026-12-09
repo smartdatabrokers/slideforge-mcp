@@ -2,6 +2,30 @@
 
 All notable changes to the SlideForge MCP server.
 
+## 5.10.0 — 2026-12-09
+
+- **Contract refresh for API `v5.389.1` — 7 tools become 11.** New: `edit_slide` and
+  `edit_deck` (change a rendered slide or deck in place, free, no model; `edit_deck` with
+  `theme_id` re-draws a whole deck), `inspect_deck` (the free Deck Quality Report, now a tool
+  rather than REST-only) and `draw_deck` (any .pptx as PNGs and a PDF without Office,
+  $0.01/page).
+- `upload_asset` gains `purpose=recreate`: a picture of a slide becomes the same slide, text as
+  text boxes and the rest as pictures ($0.10 per file). Also new: `theme_id` (ignored for
+  recreate, and the answer says so) and `job_id` (save a recreate's own kit as a brand kit).
+- `create_slide` gains `notes` (speaker notes). `translate_deck` covers 35 languages, adding
+  Chinese, Japanese and Korean. Description updates on `create_deck`, `plan_slide` and
+  `manage_account` annotations.
+- **Fixed the refresh script and the live parity test.** Both read `/mcp/`, which since API
+  `v5.327.0` serves a keyless caller the ChatGPT view (fewer tools, no prices). They now read
+  `/mcp/canonical`; refreshing from `/mcp/` would have published the wrong surface.
+- README, AGENTS.md, llms-install.md, the examples and the `translate-pptx` and
+  `inspect-repair` skills now say 11 tools and 35 languages and describe the new tools. The
+  Smithery badge and link are gone: the listing no longer exists (reported in #2 by
+  @nils-friedrichs). The Links section points at the official MCP Registry entry and the new
+  Discussions. Plugin manifests catch up from 5.1.0 to the package version.
+- Snapshot captured from `/mcp/canonical` on 2026-12-09. Additive only, no tools or parameters
+  removed or renamed.
+
 ## 5.9.0 — 2026-08-30
 
 - **Contract refresh for API `v5.226.0` — brand kits reach the tool surface.**

@@ -14,6 +14,9 @@ rendered included. Free, deterministic, no LLM: the file is analyzed with real f
 and geometry, never sent to a model. Repair is $0.02 per repaired slide, and its `dry_run`
 returns the exact fix plan (and therefore the exact price) free.
 
+With the slideforge MCP server connected, the same check is the `inspect_deck` tool (same
+sources, same report, plus a `verdict`); repair stays on REST.
+
 ## Inspect
 
 ```bash

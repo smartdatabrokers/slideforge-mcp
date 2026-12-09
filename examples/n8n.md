@@ -35,10 +35,11 @@ Add an **AI Agent** node, then attach an **MCP Client Tool** sub-node:
 > endpoint, so picking *SSE* fails with a connection error. n8n's docs page still calls the field
 > "SSE Endpoint"; the node supports both transports and the dropdown is what matters.
 
-The agent then sees all 7 tools: `browse_catalog`, `plan_slide`, `create_slide`, `create_deck`,
-`translate_deck`, `upload_asset`, `manage_account`.
+The agent then sees all 11 tools: `browse_catalog`, `plan_slide`, `create_slide`, `create_deck`,
+`edit_slide`, `edit_deck`, `translate_deck`, `inspect_deck`, `draw_deck`, `upload_asset`,
+`manage_account`.
 
-**Verified** against production with the exact transport n8n uses
+**Verified** (when the surface had 7 tools) against production with the exact transport n8n uses
 (`StreamableHTTPClientTransport` + a Bearer-injecting fetch, per n8n's `shared/utils.ts`):
 
 ```

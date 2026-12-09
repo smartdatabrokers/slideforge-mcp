@@ -1,7 +1,7 @@
 {
   "_comment": "Source of truth for the local wrapper's tool surface. Captured verbatim from the PROD served MCP tools/list. Regenerate + cut a release when the served surface changes (see tests/test_contract_parity.py).",
   "_source": "https://api.slideforge.dev/mcp/ tools/list",
-  "_captured": "2026-08-30",
+  "_captured": "2026-12-09",
   "tools": [
     {
       "name": "browse_catalog",
@@ -84,7 +84,7 @@
           "note": "free"
         }
       },
-      "description": "Plan a PowerPoint slide before rendering (free): send a short brief, get ranked candidates + a separated verdict — route (which slide: selected|needs_confirmation|ambiguous), input (can it render: ready|extractable_from_brief|needs_structured_data) and next_action. Free (one embedding). Then call create_slide with the chosen form(+variant). route.confidence: calibrated = measured P(route correct) with label high/medium/low cut on it; retrieval_score/retrieval_margin = the raw family-aggregated classifier values (not probabilities; margin can be negative when families contest); source = classifier | structural_router (LLM-rescued). candidate_margin on the top candidate = literal gap between the two shown scores.",
+      "description": "Plan a PowerPoint slide before rendering (free): send a short brief, get ranked candidates + a separated verdict — route (which slide: selected|needs_confirmation|ambiguous), input (can it render: ready|extractable_from_brief|needs_structured_data) and next_action. Free (one embedding). Then call create_slide with the chosen form(+variant). route.confidence: calibrated = measured P(route correct) with label high/medium/low cut on it; retrieval_score/retrieval_margin = the raw family-aggregated classifier values (not probabilities; margin can be negative when families contest); source = jev (calibrated router, took the route at >=0.9) | classifier | structural_router (LLM-rescued). candidate_margin on the top candidate = literal gap between the two shown scores.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -119,7 +119,7 @@
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "cost": {
           "usd": "0.00-0.10",
           "unit": "per slide",
@@ -135,7 +135,7 @@
         "openai/toolInvocation/invoking": "Generating…",
         "openai/toolInvocation/invoked": "Done"
       },
-      "description": "Create one PowerPoint slide (.pptx, native, editable) from a structured intent in ONE call: pick a `form` from the menu and put your content in the typed fields (placed on the slide as given), or pass a `brief` and let the server route it. Fields tagged (per-form) bind only where the form has that slot — ignored-with-warning elsewhere; see each form's `binds` in browse_catalog.\n\nBLOCKED ($0)? If an error has `can_autofix:true`, merge its `patch` into the args at `patch_target`. Unchanged retries repeat the block. New form: browse_catalog(type=schema) first.\n\n\nFORM MENU:\n  agenda_list: an ordered list of sections/topics or learning objectives to walk through\n  bar_rank_chart: bars comparing magnitudes across categories\n  calendar_grid: events on a real calendar - week planner (day x hour) or month grid with event chips (data.events)\n  card_grid: several equal, unordered peer blocks (features, options, pillars, a concept's defined parts, rules/guidelines/common mistakes)\n  case_story: one named story told as evidence: challenge, action, measured result\n  comparison_matrix: options x criteria grid: data.columns x data.rows\n  cycle_flow: a closed loop of ordered stages where the last feeds the first (recurring process)\n  data_table: a plain factual table of records by fields\n  editorial_split: two side-by-side halves: contrast (before/after, problem/solution) or copy/numbered steps beside a picture (image_src)\n  exercise_prompt: an exercise/practice/discussion prompt: instruction + hints; optional problem items with blank answer boxes\n  funnel: a quantity narrowing through ordered stages\n  gantt_plan: tasks as bars across named periods on a schedule grid\n  gauge_score: one score on a dial against a scale\n  hero_statement: a statement slide: covers (typographic/image/exec), from->to/thesis-quote transitions, statement/contact/next-steps closings; supporting points -> takeaway_stack, contacts -> data.contacts, next steps -> data.next_steps\n  hub_spoke: one central element with several elements connected around it\n  image_story: a picture shown WHOLE (uncropped) + prose, or a 1-6 picture/placeholder gallery (data.images); points beside a picture -> editorial_split\n  kpi_metrics: a metrics dashboard: headline metric cards; data.sections (Highlights/Risks/Asks) makes it an exec summary / QBR snapshot\n  layer_stack: stacked layers where higher sits on, and depends on, lower\n  linear_flow: ordered process stages read left to right (or inputs to process to outputs)\n  maturity_staircase: ascending levels climbing to a higher state\n  nested_magnitude: nested containment - each level contains the next\n  org_structure: a reporting hierarchy / org tree\n  position_map: items placed by two axes - named 2x2 cells or scatter positions\n  pyramid_hierarchy: a triangle of stacked tiers, foundation to apex\n  ramp_curve: a continuous rising wedge split into phases - effort or value accumulating over time\n  section_divider: a section-break: big section number + title; blocks = agenda progress chips (emphasis=primary = current)\n  segment_wheel: a wheel of equal segments around a center - peer categories in the round (composition, not flow)\n  status_dashboard: initiatives/workstreams tracked by status, owner, progress\n  strategic_fork: one origin splitting into two mutually exclusive paths, one recommended\n  swimlane_flow: actor/function lanes by phases, task cells, handoffs across lanes\n  swot: the four-quadrant strengths / weaknesses / opportunities / threats grid\n  system_flow_map: architecture/system components: panels with internals (edges optional) or nodes wired by directed arrows\n  takeaway_stack: a title plus a few supporting points, each with one line of detail (executive summary, key findings); optional closing ask\n  timeline_roadmap: milestones/phases laid out along a time axis\n  trend_chart: one or more series plotted over time\n  value_chain: support bands over primary activity columns flowing into a goal arrowhead (data.support = the bands)\n  visual_showcase: one dominant screenshot/image with numbered callouts pointing into it\n  waterfall_bridge: a start value bridged to an end value by plus/minus contributions\n\nExact per-form data shapes: browse_catalog(type=schema, family=<form>) — the generated,always-current JSON Schema + a worked example. (List-shaped forms take `blocks`: [{\"label\",\"sub\",\"detail\":[str],\"emphasis\"}]; structured forms take typed `data`.)\n\nEscape modes: mode=code (caller-supplied python-pptx in sandbox, $0.05 — use for forms the menu cannot express: calendars, custom diagrams); mode=status (poll a job, free).\nImage-led asks (photo covers, full-bleed visuals): hero_statement + image_prompt (+$0.05) or image_src.",
+      "description": "Create one PowerPoint slide (.pptx, native, editable) from a structured intent in ONE call: pick a `form` from the menu and put your content in the typed fields (placed on the slide as given), or pass a `brief` and let the server route it. Fields tagged (per-form) bind only where the form has that slot — ignored-with-warning elsewhere; see each form's `binds` in browse_catalog.\n\nBLOCKED ($0)? If an error has `can_autofix:true`, merge its `patch` into the args at `patch_target`. Unchanged retries repeat the block. New form: browse_catalog(type=schema) first.\n\n\nFORM MENU:\n  agenda_list: an ordered list of sections/topics or learning objectives to walk through\n  bar_rank_chart: bars comparing magnitudes across categories\n  calendar_grid: events on a real calendar - week planner (day x hour) or month grid with event chips (data.events)\n  card_grid: several equal, unordered peer blocks (features, options, pillars, a concept's defined parts, rules/guidelines/common mistakes)\n  case_story: one named story told as evidence, proven by measured results (data.results = figures)\n  comparison_matrix: options x criteria grid: data.columns x data.rows\n  cycle_flow: a closed loop of ordered stages where the last feeds the first (recurring process)\n  data_table: a plain factual table of records by fields\n  editorial_split: two side-by-side halves: contrast (before/after, problem/solution) or copy/numbered steps beside a picture (image_src)\n  exercise_prompt: an exercise/practice/discussion prompt: instruction + hints; optional problem items with blank answer boxes\n  funnel: a quantity narrowing through ordered stages\n  gantt_plan: tasks as bars across named periods on a schedule grid\n  gauge_score: one score on a dial against a scale\n  hero_statement: a statement slide: covers (title/image-led/exec), from->to/thesis-quote transitions, statement/contact/next-steps closings; supporting points -> takeaway_stack, contacts -> data.contacts, next steps -> data.next_steps\n  hub_spoke: one central element with several elements connected around it\n  image_story: a picture shown WHOLE (uncropped) + prose and up to 4 labelled blocks beside it, or a 1-6 picture/placeholder gallery (data.images)\n  kpi_metrics: a metrics dashboard: headline metric cards; data.sections (Highlights/Risks/Asks) makes it an exec summary / QBR snapshot\n  layer_stack: stacked layers where higher sits on, and depends on, lower\n  linear_flow: ordered process stages read left to right (or inputs to process to outputs)\n  maturity_staircase: ascending levels climbing to a higher state\n  nested_magnitude: nested containment - each level contains the next\n  org_structure: a reporting hierarchy / org tree\n  position_map: items placed by two axes - named 2x2 cells or scatter positions\n  pyramid_hierarchy: a triangle of stacked tiers, foundation to apex\n  ramp_curve: a continuous rising wedge split into phases - effort or value accumulating over time\n  report_page: 2-3 DIFFERENT exhibits combined on one page, e.g. KPI row + chart or table + commentary panel (a one-page report); never for one chart, one table or metric cards alone; data.sections: numbers, bars, table, cards, steps\n  section_divider: a section-break: big section number + title; blocks = agenda progress chips (emphasis=primary = current)\n  segment_wheel: a wheel of equal segments around a center - peer categories in the round (composition, not flow)\n  status_dashboard: initiatives/workstreams tracked by status, owner, progress\n  strategic_fork: one origin splitting into two mutually exclusive paths, one recommended\n  swimlane_flow: actor/function lanes by phases, task cells, handoffs across lanes\n  swot: the four-quadrant strengths / weaknesses / opportunities / threats grid\n  system_flow_map: architecture/system components: panels with internals (edges optional) or nodes wired by directed arrows\n  takeaway_stack: a title plus a few supporting points, each with one line of detail (executive summary, key findings); optional closing ask\n  timeline_roadmap: milestones/phases laid out along a time axis\n  trend_chart: one or more series plotted over time\n  value_chain: support bands over primary activity columns flowing into a goal arrowhead (data.support = the bands)\n  visual_showcase: one dominant screenshot/image with numbered callouts pointing into it\n  waterfall_bridge: a start value bridged to an end value by plus/minus contributions\n\nExact per-form data shapes: browse_catalog(type=schema, family=<form>) — the generated,always-current JSON Schema + a worked example. (List-shaped forms take `blocks`: [{\"label\",\"sub\",\"detail\":[str],\"emphasis\"}]; structured forms take typed `data`.)\n\nEscape modes: mode=code (caller-supplied python-pptx in sandbox, $0.05 — use for forms the menu cannot express: calendars, custom diagrams); mode=status (poll a job, free).\nImage-led asks (photo covers, full-bleed visuals): hero_statement + image_prompt (+$0.05) or image_src.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -191,6 +191,10 @@
           "date": {
             "type": "string",
             "description": "date callout (per-form)."
+          },
+          "notes": {
+            "type": "string",
+            "description": "Speaker notes for the presenter; never drawn on the slide."
           },
           "image_src": {
             "type": "string",
@@ -273,7 +277,7 @@
               "wash",
               "off"
             ],
-            "description": "Cover/section-divider imagery: photo (default — curated stock photo, half-bleed), wash (abstract color wash), off (typographic only). Content slides are never photo-decorated."
+            "description": "Cover/section-divider imagery: photo (default — curated stock photo, half-bleed), wash (abstract color wash), off (plain panel, no photo — only when asked). Content slides are never photo-decorated."
           },
           "imagery_tag": {
             "type": "string",
@@ -292,7 +296,7 @@
               "technology",
               "travel"
             ],
-            "description": "Subject/industry: steers cover/section photos AND the topical palette. Omit = general; `education` = teaching."
+            "description": "Subject/industry: steers library photos (covers, sections, picture slides) AND the topical palette. Omit = general; `education` = teaching."
           },
           "styling": {
             "type": "string",
@@ -338,18 +342,43 @@
           "language": {
             "type": "string",
             "enum": [
-              "en",
+              "bg",
+              "ca",
+              "cs",
+              "da",
               "de",
-              "fr",
+              "el",
+              "en",
               "es",
+              "et",
+              "fi",
+              "fr",
+              "gl",
+              "hr",
+              "hu",
+              "id",
+              "is",
               "it",
-              "pt",
+              "ja",
+              "ko",
+              "lt",
+              "lv",
               "nl",
+              "no",
               "pl",
+              "pt",
+              "ro",
               "ru",
-              "uk"
+              "sk",
+              "sl",
+              "sr",
+              "sv",
+              "tr",
+              "uk",
+              "vi",
+              "zh"
             ],
-            "description": "Target language (default: en)"
+            "description": "ISO 639-1 (default en): furniture labels and authored fills follow it."
           },
           "include_preview": {
             "type": "string",
@@ -377,7 +406,7 @@
               "lint+vlm",
               "full"
             ],
-            "description": "mode=code tier. Default `lint`: static geometry linter (overlap/off-canvas/zero-size) + composer content validators — no LLM. `lint+vlm` adds a VLM second-look (~+3s) and makes a blank/contentless render a $0 error, not a billed warning. `off` skips checks."
+            "description": "mode=code. Default `lint`: static geometry + content checks, no LLM. `lint+vlm` adds a VLM second look (~+3s); a blank render is then a $0 error, not a billed warning. `off` skips checks."
           },
           "wait": {
             "type": "string",
@@ -412,7 +441,7 @@
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "cost": {
           "usd": "0.05",
           "unit": "per slide",
@@ -518,7 +547,7 @@
               },
               "reject_field_warnings": {
                 "type": "boolean",
-                "description": "Reject slides carrying any field-binding warning (field_ignored, input_shape_hint, normalized, variant_fallback)."
+                "description": "Reject slides carrying any field-binding warning (field_ignored, input_shape_hint, normalized, variant_fallback, form_rerouted)."
               },
               "reject_draft_variants": {
                 "type": "boolean",
@@ -558,18 +587,43 @@
           "language": {
             "type": "string",
             "enum": [
-              "en",
+              "bg",
+              "ca",
+              "cs",
+              "da",
               "de",
-              "fr",
+              "el",
+              "en",
               "es",
+              "et",
+              "fi",
+              "fr",
+              "gl",
+              "hr",
+              "hu",
+              "id",
+              "is",
               "it",
-              "pt",
+              "ja",
+              "ko",
+              "lt",
+              "lv",
               "nl",
+              "no",
               "pl",
+              "pt",
+              "ro",
               "ru",
-              "uk"
+              "sk",
+              "sl",
+              "sr",
+              "sv",
+              "tr",
+              "uk",
+              "vi",
+              "zh"
             ],
-            "description": "Target language"
+            "description": "ISO 639-1 (default en) for every slide: furniture labels and authored fills follow it."
           },
           "mode": {
             "type": "string",
@@ -590,6 +644,394 @@
           }
         },
         "required": []
+      }
+    },
+    {
+      "name": "edit_slide",
+      "title": "Edit a rendered slide",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "cost": {
+          "usd": 0,
+          "note": "free"
+        }
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://slideforge/result-card/v19"
+        },
+        "openai/outputTemplate": "ui://slideforge/result-card/skybridge/v19",
+        "openai/widgetAccessible": true,
+        "openai/toolInvocation/invoking": "Editing…",
+        "openai/toolInvocation/invoked": "Done"
+      },
+      "description": "Change a slide you already rendered, in place and free: the job keeps its id and links. Send the job_id and a patch of the fields to change. Never runs a model: a brief or a picture request is refused (make a new slide for those). The response carries the slide's full current spec as `intent`. Up to 20 edits per slide.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "the rendered slide's job_id"
+          },
+          "patch": {
+            "type": "object",
+            "description": "the slide fields to change (same fields as create_slide). A field left out keeps its value, a field sent as null is removed, a list replaces the whole list, `data` merges key by key. Send only `notes` to add or replace speaker notes without a re-render.",
+            "properties": {
+              "form": {
+                "type": "string",
+                "description": "the form menu pick (see description) — the routing field"
+              },
+              "headline": {
+                "type": "string",
+                "description": "the assertion-style slide title"
+              },
+              "context": {
+                "type": "string",
+                "description": "one-line subtitle/standfirst"
+              },
+              "subject": {
+                "type": "string",
+                "description": "central entity for forms that have one — hub label, org root, section #, fork origin, media label (per-form)."
+              },
+              "blocks": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                },
+                "description": "list: [{\"label\",\"sub\",\"detail\":[str],\"emphasis\",\"icon\":lucide-name,\"metric\":{value,label}}]"
+              },
+              "metric": {
+                "type": "object"
+              },
+              "data": {
+                "type": "object",
+                "description": "family-specific payload — see the documented shapes"
+              },
+              "takeaway": {
+                "type": "string",
+                "description": "optional verdict band (per-form). Put the so-what in the headline; add only for a verdict the title can't carry — not every slide."
+              },
+              "caution": {
+                "type": "string",
+                "description": "one-line risk / caveat callout (per-form)."
+              },
+              "highlight": {
+                "type": "string",
+                "description": "one-line emphasis callout (per-form)."
+              },
+              "source_note": {
+                "type": "string",
+                "description": "source / footnote line (per-form)."
+              },
+              "date": {
+                "type": "string",
+                "description": "date callout (per-form)."
+              },
+              "notes": {
+                "type": "string",
+                "description": "Speaker notes for the presenter; never drawn on the slide."
+              },
+              "image_src": {
+                "type": "string",
+                "description": "https URL | asset:<id> for image-bearing forms"
+              },
+              "theme_id": {
+                "type": "string"
+              },
+              "variant": {
+                "type": "string",
+                "description": "pin a specific variant within the form (list them via browse_catalog). Unknown variant -> rejected with the valid list; null unpins."
+              },
+              "allow_variant_fallback": {
+                "type": "boolean",
+                "description": "If the pinned variant is unknown, render the form's default variant (with a warning) instead of rejecting. Default false."
+              },
+              "variant_policy": {
+                "type": "string",
+                "enum": [
+                  "best_semantic_match",
+                  "production_safe"
+                ],
+                "description": "Routed-variant maturity policy: production_safe = if the ROUTED variant is draft/beta, render the family's demo-safe sibling instead (warning names both). Never overrides an explicit variant=. Default best_semantic_match."
+              },
+              "allow_truncation": {
+                "type": "boolean",
+                "description": "More items than the form holds blocks (it would drop your data); the response names the dropped count + a suggested_split. true renders the capacity subset (fidelity=verbatim_truncated). Default false."
+              },
+              "quality_profile": {
+                "type": "string",
+                "enum": [
+                  "executive",
+                  "technical",
+                  "appendix"
+                ],
+                "description": "Thresholds layout.presentation_ready is judged against (executive strictest). Measurement only — never blocks a render or changes cost."
+              },
+              "min_font_pt": {
+                "type": "number",
+                "minimum": 6,
+                "maximum": 40,
+                "description": "Binding type floor for prose. Content that can't fit is refused as min_font_not_met naming the size needed. Typical: 12."
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "ltr",
+                  "rtl"
+                ],
+                "description": "rtl typesets AND mirrors the slide right-to-left (Arabic/Hebrew). Never inferred — pass it."
+              },
+              "imagery": {
+                "type": "string",
+                "enum": [
+                  "photo",
+                  "wash",
+                  "off"
+                ],
+                "description": "Cover/section-divider imagery: photo (default — curated stock photo, half-bleed), wash (abstract color wash), off (plain panel, no photo — only when asked). Content slides are never photo-decorated."
+              },
+              "imagery_tag": {
+                "type": "string",
+                "enum": [
+                  "general",
+                  "agriculture",
+                  "construction",
+                  "education",
+                  "energy",
+                  "finance",
+                  "government",
+                  "healthcare",
+                  "logistics",
+                  "manufacturing",
+                  "retail",
+                  "technology",
+                  "travel"
+                ],
+                "description": "Subject/industry: steers library photos (covers, sections, picture slides) AND the topical palette. Omit = general; `education` = teaching."
+              },
+              "styling": {
+                "type": "string",
+                "enum": [
+                  "topical",
+                  "clean"
+                ],
+                "description": "Topical design on default themes (default on; the note names it): designed cover + a subject palette (from imagery_tag, or the brief). clean = neutral. Pins never take it."
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "job_id",
+          "patch"
+        ]
+      }
+    },
+    {
+      "name": "edit_deck",
+      "title": "Edit slides of a rendered deck",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "cost": {
+          "usd": 0,
+          "note": "free"
+        }
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://slideforge/result-card/v19"
+        },
+        "openai/outputTemplate": "ui://slideforge/result-card/skybridge/v19",
+        "openai/widgetAccessible": true,
+        "openai/toolInvocation/invoking": "Editing…",
+        "openai/toolInvocation/invoked": "Done"
+      },
+      "description": "Change one or more slides of a deck you already rendered, in place and free: only the patched slides re-render, the deck is re-merged and keeps its id and links. Never runs a model: a brief or a picture request is refused. Each edited slide's entry carries its full current spec as `intent`. Up to 20 edits per deck. Send `theme_id` (with or without `slides`) to re-draw the whole deck on that look.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "the deck's job_id"
+          },
+          "slides": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "slide": {
+                  "type": "integer",
+                  "description": "0-based index, as slides[].i in the create_deck response"
+                },
+                "patch": {
+                  "type": "object",
+                  "description": "the slide fields to change (same fields as create_slide). A field left out keeps its value, a field sent as null is removed, a list replaces the whole list, `data` merges key by key. Send only `notes` to add or replace speaker notes without a re-render.",
+                  "properties": {
+                    "form": {
+                      "type": "string",
+                      "description": "the form menu pick (see description) — the routing field"
+                    },
+                    "headline": {
+                      "type": "string",
+                      "description": "the assertion-style slide title"
+                    },
+                    "context": {
+                      "type": "string",
+                      "description": "one-line subtitle/standfirst"
+                    },
+                    "subject": {
+                      "type": "string",
+                      "description": "central entity for forms that have one — hub label, org root, section #, fork origin, media label (per-form)."
+                    },
+                    "blocks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "list: [{\"label\",\"sub\",\"detail\":[str],\"emphasis\",\"icon\":lucide-name,\"metric\":{value,label}}]"
+                    },
+                    "metric": {
+                      "type": "object"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "family-specific payload — see the documented shapes"
+                    },
+                    "takeaway": {
+                      "type": "string",
+                      "description": "optional verdict band (per-form). Put the so-what in the headline; add only for a verdict the title can't carry — not every slide."
+                    },
+                    "caution": {
+                      "type": "string",
+                      "description": "one-line risk / caveat callout (per-form)."
+                    },
+                    "highlight": {
+                      "type": "string",
+                      "description": "one-line emphasis callout (per-form)."
+                    },
+                    "source_note": {
+                      "type": "string",
+                      "description": "source / footnote line (per-form)."
+                    },
+                    "date": {
+                      "type": "string",
+                      "description": "date callout (per-form)."
+                    },
+                    "notes": {
+                      "type": "string",
+                      "description": "Speaker notes for the presenter; never drawn on the slide."
+                    },
+                    "image_src": {
+                      "type": "string",
+                      "description": "https URL | asset:<id> for image-bearing forms"
+                    },
+                    "theme_id": {
+                      "type": "string"
+                    },
+                    "variant": {
+                      "type": "string",
+                      "description": "pin a specific variant within the form (list them via browse_catalog). Unknown variant -> rejected with the valid list; null unpins."
+                    },
+                    "allow_variant_fallback": {
+                      "type": "boolean",
+                      "description": "If the pinned variant is unknown, render the form's default variant (with a warning) instead of rejecting. Default false."
+                    },
+                    "variant_policy": {
+                      "type": "string",
+                      "enum": [
+                        "best_semantic_match",
+                        "production_safe"
+                      ],
+                      "description": "Routed-variant maturity policy: production_safe = if the ROUTED variant is draft/beta, render the family's demo-safe sibling instead (warning names both). Never overrides an explicit variant=. Default best_semantic_match."
+                    },
+                    "allow_truncation": {
+                      "type": "boolean",
+                      "description": "More items than the form holds blocks (it would drop your data); the response names the dropped count + a suggested_split. true renders the capacity subset (fidelity=verbatim_truncated). Default false."
+                    },
+                    "quality_profile": {
+                      "type": "string",
+                      "enum": [
+                        "executive",
+                        "technical",
+                        "appendix"
+                      ],
+                      "description": "Thresholds layout.presentation_ready is judged against (executive strictest). Measurement only — never blocks a render or changes cost."
+                    },
+                    "min_font_pt": {
+                      "type": "number",
+                      "minimum": 6,
+                      "maximum": 40,
+                      "description": "Binding type floor for prose. Content that can't fit is refused as min_font_not_met naming the size needed. Typical: 12."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "ltr",
+                        "rtl"
+                      ],
+                      "description": "rtl typesets AND mirrors the slide right-to-left (Arabic/Hebrew). Never inferred — pass it."
+                    },
+                    "imagery": {
+                      "type": "string",
+                      "enum": [
+                        "photo",
+                        "wash",
+                        "off"
+                      ],
+                      "description": "Cover/section-divider imagery: photo (default — curated stock photo, half-bleed), wash (abstract color wash), off (plain panel, no photo — only when asked). Content slides are never photo-decorated."
+                    },
+                    "imagery_tag": {
+                      "type": "string",
+                      "enum": [
+                        "general",
+                        "agriculture",
+                        "construction",
+                        "education",
+                        "energy",
+                        "finance",
+                        "government",
+                        "healthcare",
+                        "logistics",
+                        "manufacturing",
+                        "retail",
+                        "technology",
+                        "travel"
+                      ],
+                      "description": "Subject/industry: steers library photos (covers, sections, picture slides) AND the topical palette. Omit = general; `education` = teaching."
+                    },
+                    "styling": {
+                      "type": "string",
+                      "enum": [
+                        "topical",
+                        "clean"
+                      ],
+                      "description": "Topical design on default themes (default on; the note names it): designed cover + a subject palette (from imagery_tag, or the brief). clean = neutral. Pins never take it."
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "slide",
+                "patch"
+              ]
+            }
+          },
+          "theme_id": {
+            "type": "string",
+            "description": "Re-draw every slide of the deck on this look: a brand kit's slug or a built-in theme id. A slide that cannot be re-drawn without a model (caller code, a generated picture) keeps its look and is named in the reply."
+          }
+        },
+        "required": [
+          "job_id"
+        ]
       }
     },
     {
@@ -614,7 +1056,7 @@
         "openai/toolInvocation/invoking": "Generating…",
         "openai/toolInvocation/invoked": "Done"
       },
-      "description": "Translate a PowerPoint (.pptx) deck preserving all formatting. $0.02/slide. Supports 32 languages (Latin, Cyrillic, Greek scripts). Provide job_id (from a previous create_slide/create_deck), pptx_url, or pptx_base64.",
+      "description": "Translate a PowerPoint (.pptx) deck preserving all formatting. $0.02/slide. Supports 35 languages (Latin, Cyrillic, Greek, Chinese, Japanese, Korean). Provide job_id (from a previous create_slide/create_deck), pptx_url, or pptx_base64.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -652,7 +1094,10 @@
               "gl",
               "id",
               "vi",
-              "el"
+              "el",
+              "zh",
+              "ja",
+              "ko"
             ],
             "description": "Target language (required)"
           },
@@ -713,7 +1158,7 @@
         "openWorldHint": false,
         "cost": {
           "usd": "0-0.10",
-          "note": "free for logo/theme/image upload; $0.05 for generate_image; $0.10 for recreate (refusals free); +$0.02/slide when translating"
+          "note": "free for logo/theme/image upload; $0.05 for generate_image ($0.10 premium); $0.10 for recreate (when a file is given); +$0.02/slide when translating"
         }
       },
       "_meta": {
@@ -725,7 +1170,7 @@
         "openai/toolInvocation/invoking": "Generating…",
         "openai/toolInvocation/invoked": "Done"
       },
-      "description": "Upload assets for PowerPoint (.pptx) generation: company template, logo, image, or document — or AI-generate an image.\n\nPurposes:\n• logo — company logo for chrome (PNG/JPG/SVG, max 5MB) → logo_id\n• image — image for the Image component (max 10MB) → asset_id\n• theme — company template PPTX → theme_id; slides with it render NATIVELY on the template (masters/layouts/chrome)\n• generate_image — AI-generate via `prompt` → asset_id ($0.05)\n• translate — PPTX to translate → deck job_id ($0.02/slide; requires `target_language`)\n• pdf — PDF → editable slides; pass `target_language` to also translate\n• recreate — image OF a slide → editable PPTX slide ($0.10; honest annotate/preserve fallback, refusals free). Use `image` to just place a picture\n\nFiles >3MB (pdf/translate/theme) — and recreate on chat hosts — omit `data`: a drop-zone appears in the result card; bytes never pass through the agent.",
+      "description": "Upload assets for PowerPoint (.pptx) generation: company template, logo, image, or document — or AI-generate an image.\n\nPurposes:\n• logo — company logo for chrome (PNG/JPG/SVG, max 5MB) → logo_id\n• image — image for the Image component (max 10MB) → asset_id\n• theme — company template PPTX → theme_id; slides with it render NATIVELY on the template (masters/layouts/chrome)\n• generate_image — AI-generate via `prompt` → asset_id ($0.05)\n• translate — PPTX to translate → deck job_id ($0.02/slide; requires `target_language`)\n• pdf — PDF → editable slides; pass `target_language` to also translate\n• recreate — image OF a slide → the same slide: text as text boxes, the rest as pictures ($0.10 per file given). Use `image` to just place a picture\n\nFiles >3MB (pdf/translate/theme) — and recreate on chat hosts — omit `data`: a drop-zone appears in the result card; bytes never pass through the agent.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -771,11 +1216,11 @@
               "balanced",
               "premium"
             ],
-            "description": "draft = Flux Schnell. balanced (default) = Gemini Flash Image. premium = Imagen 4 Fast. Overridden by `model`."
+            "description": "draft = fast and rough. balanced (default) = the standard picture. premium = the most exact picture, $0.10, ~20s, for accounts that have paid; any other account gets balanced and the result says so. Overridden by `model`."
           },
           "model": {
             "type": "string",
-            "description": "Explicit gateway model ID. Overrides `quality`."
+            "description": "Explicit gateway model ID. Overrides `quality`. A model outside the balanced and draft tiers counts as premium."
           },
           "position": {
             "type": "string",
@@ -784,6 +1229,14 @@
           "theme_name": {
             "type": "string",
             "description": "Name for extracted theme (purpose=theme)"
+          },
+          "theme_id": {
+            "type": "string",
+            "description": "Not used: a recreated slide keeps the look of its picture, and the answer says so when one is sent."
+          },
+          "job_id": {
+            "type": "string",
+            "description": "For purpose=brand: the job_id of a recreate that rendered in a kit of its own — that kit is saved as yours (no upload, no charge). A recreate that is a copy of its picture has no kit to save."
           },
           "target_language": {
             "type": "string",
@@ -819,7 +1272,10 @@
               "gl",
               "id",
               "vi",
-              "el"
+              "el",
+              "zh",
+              "ja",
+              "ko"
             ],
             "description": "Required for purpose=translate. Optional for purpose=pdf — chains pdf→pptx→translate in one call."
           }
@@ -836,7 +1292,7 @@
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": false,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "cost": {
           "usd": 0,
           "note": "free"
@@ -971,6 +1427,89 @@
       },
       "_meta": {
         "openai/widgetAccessible": true
+      }
+    },
+    {
+      "name": "inspect_deck",
+      "title": "Check any PowerPoint deck",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "cost": {
+          "usd": 0,
+          "note": "free"
+        }
+      },
+      "description": "Check any PowerPoint deck (.pptx) for slides a reader cannot use. Free; no model reads the file. Returns `verdict` (pass, score, failed_on, weak_on) for a program grading decks, `status` and per-slide `findings` (clipped or overflowing text measured with real font metrics, hidden or off-slide content, low contrast, tiny type) with a remedy each, and `engine` naming what graded it. Give exactly one of job_id, pptx_url, pptx_base64. Max 25 MB, first 50 slides. An unreadable file is an error: count it as a fail.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "A deck or slide you rendered on SlideForge"
+          },
+          "pptx_url": {
+            "type": "string",
+            "description": "Public https address of any .pptx"
+          },
+          "pptx_base64": {
+            "type": "string",
+            "description": "The .pptx itself, base64 (max 25 MB)"
+          }
+        }
+      }
+    },
+    {
+      "name": "draw_deck",
+      "title": "Draw a deck as pictures and PDF",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "cost": {
+          "usd": 0.01,
+          "unit": "per page"
+        }
+      },
+      "description": "Draw any PowerPoint deck (.pptx) as PNG pictures and a PDF, without Office. $0.01 a page; a page drawn as PNG and PDF counts once; nothing is charged unless every page was drawn, and an unreadable file is free. Returns `pictures` (one signed link per slide, in order) and `pdf` (signed link), valid while the files are kept (30 days), plus the same report as inspect_deck with inspect=true. Give exactly one of job_id, pptx_url, pptx_base64. Max 25 MB; a deck over 50 slides is drawn to slide 50 and says so.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "A deck or slide you rendered on SlideForge"
+          },
+          "pptx_url": {
+            "type": "string",
+            "description": "Public https address of any .pptx"
+          },
+          "pptx_base64": {
+            "type": "string",
+            "description": "The .pptx itself, base64 (max 25 MB)"
+          },
+          "formats": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "png",
+                "pdf"
+              ]
+            },
+            "description": "What to draw (default both)"
+          },
+          "inspect": {
+            "type": "boolean",
+            "description": "Also return the inspect_deck report (default false)"
+          },
+          "name": {
+            "type": "string",
+            "description": "Job name"
+          }
+        }
       }
     }
   ]
