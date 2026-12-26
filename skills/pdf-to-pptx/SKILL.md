@@ -1,17 +1,17 @@
 ---
 name: pdf-to-pptx
-description: "Convert a PDF into an editable PowerPoint (.pptx) deck. Every shape, text block, table, and image becomes a native PowerPoint element — not a flattened screenshot. Use when the user wants to turn a PDF report, research paper, or investor deck into an editable presentation. Requires the slideforge MCP server."
+description: "Convert a PDF into an editable PowerPoint (.pptx) deck: slides exported from PowerPoint, Keynote, Google Slides or Canva, and PDFs whose pages are pictures, such as a NotebookLM deck. Text, tables, shapes and images become native PowerPoint elements. Use when the user wants a PDF of slides back as an editable presentation. Requires the slideforge MCP server."
 ---
 
 # PDF to PPTX
 
-Use the `slideforge` MCP server to convert a PDF into a fully editable PowerPoint deck. Vector extraction — each page becomes a slide where every element is independently editable.
+Use the `slideforge` MCP server to convert a PDF of slides into an editable PowerPoint deck, one slide per page. A page exported from a slide tool is extracted element by element. A page that is a picture is read and rebuilt: text as text, tables as tables, bar, column, pie and ring charts with printed numbers as charts, and the rest as pictures.
 
 ## When to trigger
 
 Any request to convert, turn, transform, or extract a PDF into PowerPoint. Examples:
-- "Convert this PDF report into an editable PowerPoint deck"
-- "Turn this 40-page research paper into slides"
+- "Convert this PDF of slides into an editable PowerPoint deck"
+- "This NotebookLM deck is only pictures, make it editable"
 - "Extract the slides from this investor PDF so I can edit them"
 
 ## Tools used
@@ -61,14 +61,11 @@ PowerPoint.
 
 ## Known limits
 
-- Only PDFs exported from a slide tool (PowerPoint, Keynote, Google Slides, Canva, LaTeX Beamer,
-  etc.) are supported today — the upload returns a 422 for anything else. Scanned, image-only,
-  and text-document PDFs are not supported yet.
+- Text documents (reports, papers, letters) are not converted: the upload returns a 422. Read the
+  document yourself and send the slides with `create_deck` instead.
+- On picture pages, photos, icons and complex drawings stay pictures, at most 100 pages per file.
 - Complex SmartArt or animations from the original source (if it came from PPTX → PDF) don't round-trip
 - Very dense CAD-style PDFs may hit shape-count limits
-
-If the user has a scanned or image-only PDF, tell them it isn't supported yet rather than
-attempting the upload.
 
 ## Free public tool
 
@@ -76,11 +73,11 @@ There's also a free unauthenticated web tool at `https://slideforge.dev/tools/pd
 
 ## Pricing
 
-Authenticated flow: $0.01/page, charged on the pages actually extracted.
+Authenticated flow: $0.01/page for slides exported from a slide tool, charged on the pages actually extracted. Picture pages cost $0.05 each, or $0.10 on an account that has not topped up yet.
 
 ## Anti-patterns
 
-- Don't claim the converter works on scanned or image-only PDFs; it doesn't yet — those uploads are rejected.
+- Don't turn a picture-only PDF away: it is supported.
 - Don't re-run the conversion just to change a theme; the output is raw-extracted. If the user wants restyling, re-render the extracted intents via `create_deck` with a `theme_id`.
 - Don't suggest the free public tool for users with >15-page PDFs or >25 MB files — they'll hit the cap and bounce.
 

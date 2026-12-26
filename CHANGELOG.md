@@ -2,6 +2,13 @@
 
 All notable changes to the SlideForge MCP server.
 
+## 5.10.2 — 2026-12-26 (skills only, the PyPI package stays at 5.10.1)
+
+- New folder `plugins/slideforge/`: the plugin for Claude's directory, one skill that turns a picture
+  or a picture-only PDF of slides into editable PowerPoint, with the hosted connector.
+- `pdf-to-pptx` skill: picture-only PDFs (NotebookLM exports, scanned slides) are supported; it still said
+  they were not.
+
 ## 5.10.1 — 2026-12-26
 
 - Texts only: the README, `AGENTS.md`, `llms-install.md` and the examples say "free slides to

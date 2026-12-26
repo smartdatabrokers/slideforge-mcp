@@ -1,0 +1,8 @@
+{
+  "name": "slideforge",
+  "displayName": "SlideForge",
+  "version": "1.0.0",
+  "description": "Turn a picture or PDF of slides into editable PowerPoint. A screenshot, a photo of a slide or a NotebookLM deck comes back as a .pptx in its own look, with real text, tables and charts.",
+  "author": { "name": "Smart Data Brokers GmbH", "url": "https://slideforge.dev" },
+  "license": "MIT"
+}
