@@ -1,4 +1,4 @@
-# SlideForge
+# SlideForge Image to Slide
 
 Turn a picture or PDF of slides into PowerPoint you can edit. Give Claude a screenshot, a photo of a slide, or a deck from
 NotebookLM, and get a .pptx back in the same look: text as text, tables as PowerPoint tables, and bar, column, pie and ring
