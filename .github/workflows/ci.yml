@@ -29,10 +29,11 @@ jobs:
       # Prove that still works: initialize, then tools/list, expect every tool in the contract.
       - name: Keyless tools/list over stdio
         run: |
-          printf '%s\n' \
+          # Input stays open for a moment: closed at once, the server may stop before it has answered.
+          { printf '%s\n' \
             '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' \
             '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
-            '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'; sleep 10; } \
             | docker run -i --rm slideforge-mcp > out.jsonl
           cat out.jsonl
           python - <<'PY'
