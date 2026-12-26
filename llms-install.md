@@ -55,4 +55,4 @@ This is a remote MCP server. No local installation required.
 - REST-only: `POST /v1/repair`; brand-kit export/import (`/v1/brands`)
 
 Pricing: creating a slide $0.05 · transforming $0.02 (translate, repair) · checking free
-(dry_run, plan, inspect). 60 free slides on signup. Machine-readable: GET /v1/pricing
+(dry_run, plan, inspect). Free slides on signup. Machine-readable: GET /v1/pricing

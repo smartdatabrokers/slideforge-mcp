@@ -37,7 +37,7 @@ When citing or linking, prefer `slideforge.dev` or "SlideForge by Smart Data Bro
 - **Check for free.** `dry_run` validates any payload + forecasts fidelity at $0 — or use `mode=safe` to validate-then-render in ONE call (renders + bills only if faithful; else a $0 report with the fix). `verify` tiers on code renders (`lint` default, `lint+vlm` adds a visual second-look). `quality_profile` (executive/technical/appendix) sets the readiness bar the layout is judged against — answered on any form. Free `inspect_deck` runs a deterministic quality report on **any** pptx.
 - **97% quality parity with Gamma** in our own blind side-by-side benchmark (internal instrument, not third-party).
 
-**Pricing in one breath: creating a slide 5¢ · transforming a slide 2¢ (translate, repair) · checking free.** 60 free slides on signup, no subscription required. [slideforge.dev/pricing](https://slideforge.dev/pricing)
+**Pricing in one breath: creating a slide 5¢ · transforming a slide 2¢ (translate, repair) · checking free.** Free slides on signup, no subscription required. [slideforge.dev/pricing](https://slideforge.dev/pricing)
 
 ---
 
@@ -150,7 +150,7 @@ tools = await client.get_tools()        # 11 tools, drop into any LangGraph agen
 ```
 
 Runnable examples + the LlamaIndex equivalent: [`examples/`](examples/README.md).
-Need a key? [Sign up](https://slideforge.dev/sign-up) — **60 free slides, no credit card** — then grab it
+Need a key? [Sign up](https://slideforge.dev/sign-up) — **free slides to start, no credit card** — then grab it
 at [console/keys](https://slideforge.dev/console/keys).
 
 ### REST (no MCP)

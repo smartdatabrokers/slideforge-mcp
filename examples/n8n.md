@@ -13,7 +13,7 @@ Two ways in, depending on whether an LLM is in your loop:
 
 ## Get a key first (free)
 
-**[slideforge.dev/sign-up](https://slideforge.dev/sign-up) — 60 free slides, no credit card, no
+**[slideforge.dev/sign-up](https://slideforge.dev/sign-up) — free slides to start, no credit card, no
 subscription.** Then create a key at [slideforge.dev/console/keys](https://slideforge.dev/console/keys).
 One key works for MCP *and* REST. Discovery calls are free and never touch the 60, and a render that
 isn't usable is never billed.

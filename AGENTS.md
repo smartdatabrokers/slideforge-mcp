@@ -77,7 +77,7 @@ Bearer key. Reference: https://slideforge.dev/docs/api — machine-readable rate
   editable intents ($0.01/page — PowerPoint/Keynote/Google-Slides/Beamer-exported PDFs only
   today; other sources 422).
 - Costs are bounded and machine-readable (`GET /v1/pricing`); trial accounts start with
-  60 free slides. Never invent prices in user-facing summaries — read the rate card.
+  Free slides on signup. Never invent prices in user-facing summaries — read the rate card.
 
 ## Files in this repo you can reuse
 

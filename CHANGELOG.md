@@ -2,6 +2,12 @@
 
 All notable changes to the SlideForge MCP server.
 
+## 5.10.1 — 2026-12-26
+
+- Texts only: the README, `AGENTS.md`, `llms-install.md` and the examples say "free slides to
+  start" without a number. New accounts start with 20 free slides since today; the texts still
+  said 60. No tool, parameter or behaviour changed.
+
 ## 5.10.0 — 2026-12-09
 
 - **Contract refresh for API `v5.389.1` — 7 tools become 11.** New: `edit_slide` and

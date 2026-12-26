@@ -15,7 +15,7 @@ pipelines with no LLM in the loop. Transport must be **HTTP Streamable**, not SS
 
 ## Get a key (free, ~30 seconds)
 
-[**Sign up**](https://slideforge.dev/sign-up) → **60 free slides, no credit card, no subscription** →
+[**Sign up**](https://slideforge.dev/sign-up) → **free slides to start, no credit card, no subscription** →
 copy your key from [**slideforge.dev/console/keys**](https://slideforge.dev/console/keys).
 
 ```bash
