@@ -8,7 +8,10 @@ charts with printed numbers as real charts. Photos, logos and icons sit where th
 
 1. Install the plugin and connect SlideForge under Connectors on the plugin's page. Sign in with your SlideForge account, or
    create one there. New accounts get free slides.
-2. Add your picture or PDF to the chat and ask in your own words.
+2. Ask in your own words. Claude opens a SlideForge box in the chat.
+3. Drop your picture or PDF into that box. The editable slide appears there within seconds, ready to download.
+
+A file you have already attached to the chat has to go into the box too: Claude does not pass attachments on.
 
 Try:
 
@@ -16,7 +19,7 @@ Try:
 - "This deck is from NotebookLM and I can't edit anything in it. Can you turn it into a normal PowerPoint?"
 - "I need this as an editable slide please."
 
-Claude then offers the finished file. Ask for changes in the same chat.
+Ask for changes in the same chat.
 
 ## What is inside
 
@@ -28,8 +31,9 @@ The plugin installs no programs and holds no scripts or hooks.
 
 ## What it sends, and where
 
-- To copy a slide, the picture or PDF you gave Claude is sent to SlideForge at `api.slideforge.dev`. Claude sends the original
-  file with a `curl` command and a link that works once, or you drop the file into the SlideForge box in the chat.
+- The picture or PDF you drop into the SlideForge box goes to SlideForge at `api.slideforge.dev`. Nothing is sent before you
+  drop it.
+- Claude runs no commands for this.
 - The plugin sends nothing to any other service. Your conversation is not sent.
 - The file you sent and the slides made are kept for 30 days and then deleted.
 

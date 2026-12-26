@@ -5,15 +5,27 @@ description: Turn a picture of a slide into an editable PowerPoint slide with Sl
 
 # Picture of a slide to editable PowerPoint
 
-1. Find the SlideForge connector's `image_to_slide` tool (load it with tool search if only its name is listed). Call it
-   with the picture's file name.
-2. The answer holds a one-time upload link and a ready command. If your shell can reach the address, send the original
-   file with that command, then run the result command to get the finished .pptx and a preview.
-3. If the shell cannot reach the address, tell the user to drop the file into the SlideForge box shown in the chat.
-4. Give the user this .pptx. It is their slide in its own look, ready to edit.
-5. Say in a sentence what they can edit; if a part was kept as a picture, name it there. Offer to change anything they
-   would like different, and make changes in this file.
+The user hands the file to SlideForge in an upload box in the chat. You open the box; the slide comes back in it.
 
-A PDF or several pages come back as one deck. The answer says how many slides of the user's SlideForge balance it used.
-If the pages already hold text, this tool is not needed: do the task another way.
-If the SlideForge connector is not connected, say so and do the task another way.
+1. Find the SlideForge connector's `image_to_slide` tool (load it with tool search if only its name is listed) and call it
+   without `data`. An upload box appears in the chat.
+2. Tell the user in one or two sentences: please drop the picture or PDF into the SlideForge box, also if it is already
+   attached here, because an attached file does not reach SlideForge by itself; the editable slide then appears in the box
+   within seconds, ready to download.
+3. End your answer there. The next step is the user's, and nothing is reported to you when the file is dropped.
+4. When the user writes again, look the slide up with `manage_account`, action `job` and the `job_id_after_the_drop` from
+   step 1.
+   - Finished: give them the link to the .pptx.
+   - Still running: say so and look again after a short while; a deck takes about 2.5 seconds a slide.
+   - Failed: tell them the reason it gives.
+   - Not found: no slide was made. Either nothing was dropped yet, or the box refused the file and shows why, which only
+     the user can see. Ask which it is. After a refusal the box is used up: call `image_to_slide` again for a new one.
+5. The slide is the picture in its own look, ready to edit. If the user asks for changes, make them in this file.
+
+The box takes one file and stays open for 30 minutes. All pages of a PDF or .pptx come back as one deck. For several
+separate pictures, open one box for each. The box shows the slides used.
+
+- **No box in this app** (a terminal, for example): the user can upload the picture at
+  https://slideforge.dev/tools/image-to-pptx.
+- **The user would rather not upload it again**, the pages already hold text, or SlideForge is not connected: say so in a
+  few words and do the task another way.
