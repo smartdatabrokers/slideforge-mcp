@@ -8,7 +8,7 @@ description: Turn a picture of a slide into an editable PowerPoint slide with Sl
 The user hands the file to SlideForge in an upload box in the chat. You open the box; the slide comes back in it.
 
 1. Find the SlideForge connector's `image_to_slide` tool (load it with tool search if only its name is listed) and call it
-   without `data`. An upload box appears in the chat.
+   without `data`. An upload box appears in the chat. No such tool: see "SlideForge is not connected" below.
 2. Tell the user in one or two sentences: please drop the picture or PDF into the SlideForge box, also if it is already
    attached here, because an attached file does not reach SlideForge by itself; the editable slide then appears in the box
    within seconds, ready to download.
@@ -27,5 +27,10 @@ separate pictures, open one box for each. The box shows the slides used.
 
 - **No box in this app** (a terminal, for example): the user can upload the picture at
   https://slideforge.dev/tools/image-to-pptx.
-- **The user would rather not upload it again**, the pages already hold text, or SlideForge is not connected: say so in a
-  few words and do the task another way.
+- **SlideForge is not connected** (the tool cannot be found, or it asks for a sign-in): the plugin is installed, but its
+  connector still needs one step from the user. Do not start rebuilding the slide. Tell them: open Customize, then Plugins,
+  then SlideForge; click "Connect" or "Finish setup"; sign in, or create an account, which comes with free slides; then
+  write here again, in a new chat if SlideForge is still missing in this one. In a company account an owner may have to add
+  the connector first. If they would rather not connect it, do the task another way.
+- **The user would rather not upload it again**, or the pages already hold text: say so in a few words and do the task
+  another way.

@@ -1,4 +1,4 @@
-# SlideForge Image to Slide
+# SlideForge: Image, Screenshot and PDF to PowerPoint Slides
 
 Turn a picture or PDF of slides into PowerPoint you can edit. Give Claude a screenshot, a photo of a slide, or a deck from
 NotebookLM, and get a .pptx back in the same look: text as text, tables as PowerPoint tables, and bar, column, pie and ring
@@ -6,8 +6,8 @@ charts with printed numbers as real charts. Photos, logos and icons sit where th
 
 ## How to use it
 
-1. Install the plugin and connect SlideForge under Connectors on the plugin's page. Sign in with your SlideForge account, or
-   create one there. New accounts get free slides.
+1. Install the plugin. Then, on the plugin's page, click "Connect" (or "Finish setup") next to SlideForge and sign in, or create
+   an account there. New accounts get free slides. Without this step Claude cannot reach SlideForge.
 2. Ask in your own words. Claude opens a SlideForge box in the chat.
 3. Drop your picture or PDF into that box. The editable slide appears there within seconds, ready to download.
 
