@@ -6,8 +6,8 @@ charts with printed numbers as real charts. Photos, logos and icons sit where th
 
 ## How to use it
 
-1. Install the plugin. Then, on the plugin's page, click "Connect" (or "Finish setup") next to SlideForge and sign in, or create
-   an account there. New accounts get free slides. Without this step Claude cannot reach SlideForge.
+1. Install the plugin and connect SlideForge under Connectors on the plugin's page. Sign in with your SlideForge account, or
+   create one there. New accounts get free slides.
 2. Ask in your own words. Claude opens a SlideForge box in the chat.
 3. Drop your picture or PDF into that box. The editable slide appears there within seconds, ready to download.
 

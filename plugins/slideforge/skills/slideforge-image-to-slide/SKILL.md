@@ -11,11 +11,11 @@ The user hands the file to SlideForge in an upload box in the chat. You open the
    without `data`. An upload box appears in the chat. No such tool: see "SlideForge is not connected" below.
 2. Tell the user in one or two sentences: please drop the picture or PDF into the SlideForge box, also if it is already
    attached here, because an attached file does not reach SlideForge by itself; the editable slide then appears in the box
-   within seconds, ready to download.
+   within seconds, as a PowerPoint file they can save.
 3. End your answer there. The next step is the user's, and nothing is reported to you when the file is dropped.
 4. When the user writes again, look the slide up with `manage_account`, action `job` and the `job_id_after_the_drop` from
    step 1.
-   - Finished: give them the link to the .pptx.
+   - Finished: give them the .pptx from the answer.
    - Still running: say so and look again after a short while; a deck takes about 2.5 seconds a slide.
    - Failed: tell them the reason it gives.
    - Not found: no slide was made. Either nothing was dropped yet, or the box refused the file and shows why, which only
@@ -25,8 +25,8 @@ The user hands the file to SlideForge in an upload box in the chat. You open the
 The box takes one file and stays open for 30 minutes. All pages of a PDF or .pptx come back as one deck. For several
 separate pictures, open one box for each. The box shows the slides used.
 
-- **No box in this app** (a terminal, for example): the user can upload the picture at
-  https://slideforge.dev/tools/image-to-pptx.
+- **No box in this app** (a terminal, for example): the user can turn the picture into a slide on SlideForge's own website, on
+  its page "Image to PowerPoint".
 - **SlideForge is not connected** (the tool cannot be found, or it asks for a sign-in): the plugin is installed, but its
   connector still needs one step from the user. Do not start rebuilding the slide. Tell them: open Customize, then Plugins,
   then SlideForge; click "Connect" or "Finish setup"; sign in, or create an account, which comes with free slides; then
