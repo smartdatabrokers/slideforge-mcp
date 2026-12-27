@@ -1,7 +1,7 @@
 {
   "name": "slideforge-image-to-slide",
-  "displayName": "SlideForge: Image, Screenshot and PDF to PowerPoint Slides",
-  "version": "1.0.5",
+  "displayName": "SlideForge Image to Slide",
+  "version": "1.0.6",
   "description": "Turn a picture or PDF of slides into editable PowerPoint. A screenshot, a photo of a slide or a NotebookLM deck comes back as a .pptx in its own look, with real text, tables and charts.",
   "author": { "name": "Smart Data Brokers GmbH", "url": "https://slideforge.dev" },
   "privacyPolicyUrl": "https://slideforge.dev/privacy",
